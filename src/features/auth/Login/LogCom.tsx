@@ -17,7 +17,7 @@ export default function LogCom() {
   // const [isLogin, setLogin] = useState<null|string>(null);
   const context = useContext(authContext);
   if (!context) throw new Error(``);
-  const { isLogin, setLogin, setUser } = context;
+  const { setLogin, setUser } = context;
   // console.log(isLogin);
 
 
