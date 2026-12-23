@@ -13,7 +13,7 @@ export async function updateComment({
   if (!token) throw new Error("No auth token found");
 
   const { data } = await axios.put(
-    `https://route-posts.routemisr.com/posts/${postId}/comments/${commentId}`,
+    `${import.meta.env.VITE_API_URL}/posts/${postId}/comments/${commentId}`,
     formData,
     {
       headers: {

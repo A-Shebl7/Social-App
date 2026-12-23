@@ -6,7 +6,7 @@ export async function getComments(id: string): Promise<CommentResponse> {
   if (!token) throw new Error(``);
 
   const { data } = await axios.get(
-    `https://route-posts.routemisr.com/posts/${id}/comments?page=1&limit=10`,
+    `${import.meta.env.VITE_API_URL}/posts/${id}/comments?page=1&limit=10`,
     {
       headers: {
         AUTHORIZATION: `Bearer ${token}`,

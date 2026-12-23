@@ -11,7 +11,7 @@ export async function deleteComment({
   if (!token) throw new Error(``);
 
   return await axios.delete(
-    `https://route-posts.routemisr.com/posts/${postId}/comments/${commentId}`,
+    `${import.meta.env.VITE_API_URL}/posts/${postId}/comments/${commentId}`,
     {
       headers: {
         AUTHORIZATION: `Bearer ${token}`,

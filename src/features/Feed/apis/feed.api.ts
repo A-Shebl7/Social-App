@@ -4,7 +4,7 @@ import type { FeedRes } from "../interfaces/feed.interface";
 export async function getFeed(): Promise<FeedRes> {
   const token = localStorage.getItem("userToken");
   if (!token) throw new Error();
-  const { data } = await axios.get(`https://route-posts.routemisr.com/posts`, {
+  const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/posts`, {
     headers: {
       AUTHORIZATION: `Bearer ${token}`,
     },

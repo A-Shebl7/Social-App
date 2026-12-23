@@ -5,7 +5,7 @@ export async function likePost(userId: string): Promise<LikeRes> {
   const token = localStorage.getItem("userToken");
   if (!token) throw new Error();
   const { data } = await axios.put(
-    `https://route-posts.routemisr.com/posts/${userId}/like`,
+    `${import.meta.env.VITE_API_URL}/posts/${userId}/like`,
     null,
     { headers: { AUTHORIZATION: `Bearer ${token}` } },
   );

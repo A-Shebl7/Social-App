@@ -11,7 +11,7 @@ export async function addComment({
   if (!token) throw new Error(``);
 
   return await axios.post(
-    `https://route-posts.routemisr.com/posts/${id}/comments`,
+    `${import.meta.env.VITE_API_URL}/posts/${id}/comments`,
     formData,
     {
       headers: {

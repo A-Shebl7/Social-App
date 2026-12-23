@@ -11,7 +11,7 @@ export async function changePassword({
   if (!token) throw new Error("No auth token found");
 
   const { data } = await axios.patch(
-    `https://route-posts.routemisr.com/users/change-password`,
+    `${import.meta.env.VITE_API_URL}/users/change-password`,
     { password, newPassword },
     {
       headers: {

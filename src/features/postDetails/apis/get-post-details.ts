@@ -4,7 +4,7 @@ export async function getPostDetails(postId: string): Promise<any> {
   const token = localStorage.getItem("userToken");
   if (!token) throw new Error();
   const { data } = await axios.get(
-    `https://route-posts.routemisr.com/posts/${postId}`,
+    `${import.meta.env.VITE_API_URL}/posts/${postId}`,
     {
       headers: {
         AUTHORIZATION: `Bearer ${token}`,
